@@ -1,0 +1,2 @@
+outer_fold_AP_mean,outer_fold_AP_sd,outer_fold_ROC_AUC_mean,outer_fold_ROC_AUC_sd,outer_fold_Brier_mean,outer_fold_Brier_sd,mean_inner_selected_threshold,sd_inner_selected_threshold
+0.522485891241191,0.10552673041122529,0.8104775029559328,0.04406522217066042,0.05534370043651511,0.006518594499731956,0.07628586895142415,0.02849627797470835

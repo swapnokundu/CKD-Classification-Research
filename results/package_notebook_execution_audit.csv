@@ -1,0 +1,13 @@
+notebook,stage,code_cells,cells_with_execution_count,saved_error_outputs,package_status
+01_Stage1_CrossCohort_Feasibility_Audit.ipynb,Stage1,10,10,0,EXECUTED_NOTEBOOK
+02_Stage2_Harmonization_Protocol_Archived.ipynb,Stage2,14,14,0,EXECUTED_NOTEBOOK
+03_Stage3_UCI336_Auxiliary_Benchmark.ipynb,Stage3,17,16,0,PARTIALLY_EXECUTED_NOTEBOOK
+04_Stage3B_Kaggle1659_Integrity_Audit.ipynb,Stage3B,8,7,0,PARTIALLY_EXECUTED_NOTEBOOK
+05_Stage4_Reliability_Sensitivity_UNEXECUTED.ipynb,Stage4,12,0,0,UNEXECUTED
+06_Stage5_Kaggle1659_Nested_15Model_Benchmark.ipynb,Stage5,14,14,0,EXECUTED_NOTEBOOK
+07_Stage6_Imbalance_Threshold_FOLD_LOCAL_CLASS_WEIGHT.ipynb,Stage6,16,16,0,EXECUTED_NOTEBOOK
+08_Stage7_FeatureSelection_Stability.ipynb,Stage7,14,14,0,EXECUTED_NOTEBOOK
+09_Stage8_SHAP_LIME_Explanation_Stability.ipynb,Stage8,14,14,0,EXECUTED_NOTEBOOK
+10_Stage9_FederatedLearning_Simulation.ipynb,Stage9,16,16,0,EXECUTED_NOTEBOOK
+11_Stage10_Evidence_Consolidation_Stage5to9.ipynb,Stage10,14,14,0,EXECUTED_NOTEBOOK
+13_Stage12_FeaturePanel_Incrementality.ipynb,Stage12,10,10,0,EXECUTED_NOTEBOOK

@@ -1,0 +1,6 @@
+stage,source_notebook,total_cells,code_cells,executed_code_cells,unexecuted_code_cells,execution_errors,expected_dataset_sha256_present,assessment
+Stage5,CKD_Stage5_Primary1659_Nested_15Model_Benchmark (1)(2).ipynb,32,14,14,0,0,True,Saved notebook audit: all 14 code cells executed; no recorded cell errors.
+Stage6,07_Stage6_Imbalance_Threshold_FOLD_LOCAL_CLASS_WEIGHT (1) (1).ipynb,35,16,16,0,0,True,Corrected fold-local class-weight notebook: all 16 code cells executed; no recorded cell errors.
+Stage7,CKD_Stage7_Primary1659_FeatureSelection_Stability_v2_L1Fixed (1)(2).ipynb,31,14,14,0,0,True,Saved notebook audit: all 14 code cells executed; no recorded cell errors.
+Stage8,CKD_Stage8_Primary1659_SHAP_LIME_Explainability_v2_LimeAPIFix (1)(2).ipynb,30,14,14,0,0,True,Saved notebook audit: all 14 code cells executed; no recorded cell errors.
+Stage9,CKD_Stage9_Primary1659_Federated_Learning_Simulation (1)(2).ipynb,34,16,16,0,0,True,Saved notebook audit: all 16 code cells executed; no recorded cell errors.

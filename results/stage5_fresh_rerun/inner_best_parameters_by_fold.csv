@@ -1,0 +1,76 @@
+outer_fold,model,inner_best_AP,best_params_json,imbalance_treatment
+1,Logistic Regression,0.27515005803414844,"{""model__C"": 0.1}",class_weight=balanced
+1,LDA,0.2905281393640364,"{""model__shrinkage"": ""auto""}",balanced class priors
+1,KNN,0.12978766275784365,"{""model__n_neighbors"": 11, ""model__weights"": ""distance""}",RandomOverSampler in training folds
+1,SVM,0.3046579180109465,"{""model__C"": 0.5}",class_weight=balanced
+1,Decision Tree,0.2454378136900024,"{""model__max_depth"": 8, ""model__min_samples_leaf"": 8}",class_weight=balanced
+1,Random Forest,0.42720715967182343,"{""model__max_features"": ""sqrt"", ""model__min_samples_leaf"": 3}",class_weight=balanced_subsample
+1,Extra Trees,0.35267177882679396,"{""model__max_features"": 0.5, ""model__min_samples_leaf"": 3}",class_weight=balanced
+1,Gradient Boosting,0.3955771751435832,"{""model__learning_rate"": 0.1, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+1,AdaBoost,0.40974235191186253,"{""model__learning_rate"": 0.05, ""model__n_estimators"": 100}",RandomOverSampler in training folds
+1,XGBoost,0.44125729351129,"{""model__max_depth"": 3, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+1,LightGBM,0.4406600608809361,"{""model__n_estimators"": 100, ""model__num_leaves"": 7}",class_weight=balanced
+1,CatBoost,0.4272826281472801,"{""model__depth"": 6, ""model__iterations"": 200}",auto_class_weights=Balanced
+1,Balanced Random Forest,0.39291906208411054,"{""model__max_depth"": null, ""model__n_estimators"": 150}",native balanced bootstrap
+1,EasyEnsemble,0.43094230624786034,"{""model__n_estimators"": 10}",native EasyEnsemble undersampling
+1,Gaussian NB,0.1756548566318076,"{""model__var_smoothing"": 1e-09}",balanced class priors
+2,Logistic Regression,0.3607362429526592,"{""model__C"": 0.1}",class_weight=balanced
+2,LDA,0.33585847920574136,"{""model__shrinkage"": null}",balanced class priors
+2,KNN,0.13911313736608058,"{""model__n_neighbors"": 11, ""model__weights"": ""uniform""}",RandomOverSampler in training folds
+2,SVM,0.37886699221409587,"{""model__C"": 0.5}",class_weight=balanced
+2,Decision Tree,0.20434314587116909,"{""model__max_depth"": 8, ""model__min_samples_leaf"": 8}",class_weight=balanced
+2,Random Forest,0.47474892046841166,"{""model__max_features"": ""sqrt"", ""model__min_samples_leaf"": 3}",class_weight=balanced_subsample
+2,Extra Trees,0.41147268633500306,"{""model__max_features"": 0.5, ""model__min_samples_leaf"": 3}",class_weight=balanced
+2,Gradient Boosting,0.46050380245365946,"{""model__learning_rate"": 0.1, ""model__n_estimators"": 100}",RandomOverSampler in training folds
+2,AdaBoost,0.4219335139295513,"{""model__learning_rate"": 0.05, ""model__n_estimators"": 100}",RandomOverSampler in training folds
+2,XGBoost,0.4878983490258301,"{""model__max_depth"": 3, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+2,LightGBM,0.47685183179623764,"{""model__n_estimators"": 200, ""model__num_leaves"": 15}",class_weight=balanced
+2,CatBoost,0.4592692196248118,"{""model__depth"": 4, ""model__iterations"": 200}",auto_class_weights=Balanced
+2,Balanced Random Forest,0.463193565088077,"{""model__max_depth"": 10, ""model__n_estimators"": 150}",native balanced bootstrap
+2,EasyEnsemble,0.44802605535118784,"{""model__n_estimators"": 20}",native EasyEnsemble undersampling
+2,Gaussian NB,0.12832327787539138,"{""model__var_smoothing"": 1e-09}",balanced class priors
+3,Logistic Regression,0.31767135071183744,"{""model__C"": 0.1}",class_weight=balanced
+3,LDA,0.31066615215360066,"{""model__shrinkage"": ""auto""}",balanced class priors
+3,KNN,0.122280477857888,"{""model__n_neighbors"": 11, ""model__weights"": ""distance""}",RandomOverSampler in training folds
+3,SVM,0.34173209922117165,"{""model__C"": 0.5}",class_weight=balanced
+3,Decision Tree,0.2505201595344165,"{""model__max_depth"": null, ""model__min_samples_leaf"": 8}",class_weight=balanced
+3,Random Forest,0.48276692194532506,"{""model__max_features"": ""sqrt"", ""model__min_samples_leaf"": 3}",class_weight=balanced_subsample
+3,Extra Trees,0.43489193682505417,"{""model__max_features"": 0.5, ""model__min_samples_leaf"": 3}",class_weight=balanced
+3,Gradient Boosting,0.4889098184337913,"{""model__learning_rate"": 0.1, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+3,AdaBoost,0.46618091433504216,"{""model__learning_rate"": 0.05, ""model__n_estimators"": 100}",RandomOverSampler in training folds
+3,XGBoost,0.4865159720721046,"{""model__max_depth"": 2, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+3,LightGBM,0.5013916232171826,"{""model__n_estimators"": 200, ""model__num_leaves"": 15}",class_weight=balanced
+3,CatBoost,0.5010792453339276,"{""model__depth"": 4, ""model__iterations"": 200}",auto_class_weights=Balanced
+3,Balanced Random Forest,0.4699790796491065,"{""model__max_depth"": 10, ""model__n_estimators"": 150}",native balanced bootstrap
+3,EasyEnsemble,0.45703167208073375,"{""model__n_estimators"": 20}",native EasyEnsemble undersampling
+3,Gaussian NB,0.20108273937095497,"{""model__var_smoothing"": 1e-09}",balanced class priors
+4,Logistic Regression,0.3345888074678068,"{""model__C"": 0.1}",class_weight=balanced
+4,LDA,0.3214398725620424,"{""model__shrinkage"": null}",balanced class priors
+4,KNN,0.14316912036283463,"{""model__n_neighbors"": 11, ""model__weights"": ""distance""}",RandomOverSampler in training folds
+4,SVM,0.38253065912691436,"{""model__C"": 0.5}",class_weight=balanced
+4,Decision Tree,0.19270366684243231,"{""model__max_depth"": 8, ""model__min_samples_leaf"": 8}",class_weight=balanced
+4,Random Forest,0.4707972427925593,"{""model__max_features"": ""sqrt"", ""model__min_samples_leaf"": 3}",class_weight=balanced_subsample
+4,Extra Trees,0.40039570365702454,"{""model__max_features"": 0.5, ""model__min_samples_leaf"": 3}",class_weight=balanced
+4,Gradient Boosting,0.39255235089334994,"{""model__learning_rate"": 0.1, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+4,AdaBoost,0.40827473757070026,"{""model__learning_rate"": 0.05, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+4,XGBoost,0.4467963887615598,"{""model__max_depth"": 3, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+4,LightGBM,0.4257792068098909,"{""model__n_estimators"": 200, ""model__num_leaves"": 15}",class_weight=balanced
+4,CatBoost,0.4446257091156179,"{""model__depth"": 6, ""model__iterations"": 200}",auto_class_weights=Balanced
+4,Balanced Random Forest,0.4905826909967135,"{""model__max_depth"": 10, ""model__n_estimators"": 250}",native balanced bootstrap
+4,EasyEnsemble,0.42671733314063803,"{""model__n_estimators"": 20}",native EasyEnsemble undersampling
+4,Gaussian NB,0.18343477024642893,"{""model__var_smoothing"": 1e-09}",balanced class priors
+5,Logistic Regression,0.26164855710770174,"{""model__C"": 0.1}",class_weight=balanced
+5,LDA,0.2726924970869927,"{""model__shrinkage"": ""auto""}",balanced class priors
+5,KNN,0.1259238768939752,"{""model__n_neighbors"": 5, ""model__weights"": ""distance""}",RandomOverSampler in training folds
+5,SVM,0.29861778067687195,"{""model__C"": 0.5}",class_weight=balanced
+5,Decision Tree,0.25007076540837025,"{""model__max_depth"": 8, ""model__min_samples_leaf"": 8}",class_weight=balanced
+5,Random Forest,0.426373464171407,"{""model__max_features"": ""sqrt"", ""model__min_samples_leaf"": 3}",class_weight=balanced_subsample
+5,Extra Trees,0.4105842997689961,"{""model__max_features"": 0.5, ""model__min_samples_leaf"": 3}",class_weight=balanced
+5,Gradient Boosting,0.41579925789706706,"{""model__learning_rate"": 0.05, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+5,AdaBoost,0.40930492812949737,"{""model__learning_rate"": 0.05, ""model__n_estimators"": 200}",RandomOverSampler in training folds
+5,XGBoost,0.43445906262671236,"{""model__max_depth"": 2, ""model__n_estimators"": 100}",RandomOverSampler in training folds
+5,LightGBM,0.48659778980947294,"{""model__n_estimators"": 200, ""model__num_leaves"": 15}",class_weight=balanced
+5,CatBoost,0.44069062177608903,"{""model__depth"": 6, ""model__iterations"": 200}",auto_class_weights=Balanced
+5,Balanced Random Forest,0.4183353608999434,"{""model__max_depth"": 10, ""model__n_estimators"": 250}",native balanced bootstrap
+5,EasyEnsemble,0.37569726365971007,"{""model__n_estimators"": 20}",native EasyEnsemble undersampling
+5,Gaussian NB,0.1865093722467642,"{""model__var_smoothing"": 1e-09}",balanced class priors

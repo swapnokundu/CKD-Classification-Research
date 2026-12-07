@@ -1,0 +1,16 @@
+Unnamed: 0,model,imbalance_treatment,search_candidates
+0,Logistic Regression,class_weight=balanced,3
+1,LDA,balanced class priors,2
+2,KNN,RandomOverSampler in training folds,4
+3,SVM,class_weight=balanced,3
+4,Decision Tree,class_weight=balanced,4
+5,Random Forest,class_weight=balanced_subsample,4
+6,Extra Trees,class_weight=balanced,4
+7,Gradient Boosting,RandomOverSampler in training folds,4
+8,AdaBoost,RandomOverSampler in training folds,4
+9,XGBoost,RandomOverSampler in training folds,4
+10,LightGBM,class_weight=balanced,4
+11,CatBoost,auto_class_weights=Balanced,4
+12,Balanced Random Forest,native balanced bootstrap,4
+13,EasyEnsemble,native EasyEnsemble undersampling,2
+14,Gaussian NB,balanced class priors,3

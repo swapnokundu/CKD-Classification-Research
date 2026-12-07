@@ -1,0 +1,34 @@
+{
+  "stage": "Stage 5 \u2014 Primary 1,659-record nested 15-model benchmark",
+  "dataset_file": "/mnt/data/ckd_colab/stage5_run/Chronic_Kidney_Dsease_data.csv",
+  "dataset_sha256": "e36788fb35b09823cdacf6303df2d37be8e4e8c7d871cdfc3736b72fec6b4746",
+  "rows": 1659,
+  "columns": 54,
+  "original_target_mapping": {
+    "0": "No-CKD",
+    "1": "CKD"
+  },
+  "internal_target_mapping": {
+    "1": "No-CKD (minority positive)",
+    "0": "CKD"
+  },
+  "excluded_predictors": [
+    "PatientID",
+    "DoctorInCharge"
+  ],
+  "outer_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "inner_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=142)",
+  "inner_selection_metric": "Average Precision for No-CKD (internal positive class 1)",
+  "model_count": 15,
+  "runtime_minutes": 9.542237142721811,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "timestamp_utc": "2026-12-07T16:28:51.912456+00:00",
+  "limitations": [
+    "Dataset source and Diagnosis label-generation provenance remain unverified.",
+    "PatientID-order association was found in earlier stages; PatientID is excluded as a predictor.",
+    "The inner-selected procedure is evaluated by outer folds; ranking the 15 outer-CV rows still involves candidate comparison.",
+    "No independent external validation or clinical deployment claim is made."
+  ]
+}

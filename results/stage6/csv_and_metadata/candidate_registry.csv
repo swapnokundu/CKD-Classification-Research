@@ -1,0 +1,23 @@
+candidate,family,imbalance_strategy
+Logistic Regression | No resampling,Logistic Regression,none
+Logistic Regression | RandomOverSampler,Logistic Regression,ros
+Logistic Regression | RandomUnderSampler,Logistic Regression,rus
+Logistic Regression | SMOTENC,Logistic Regression,smotenc
+Random Forest | No resampling,Random Forest,none
+Random Forest | RandomOverSampler,Random Forest,ros
+Random Forest | RandomUnderSampler,Random Forest,rus
+Random Forest | SMOTENC,Random Forest,smotenc
+XGBoost | No resampling,XGBoost,none
+XGBoost | RandomOverSampler,XGBoost,ros
+XGBoost | RandomUnderSampler,XGBoost,rus
+XGBoost | SMOTENC,XGBoost,smotenc
+LightGBM | No resampling,LightGBM,none
+LightGBM | RandomOverSampler,LightGBM,ros
+LightGBM | RandomUnderSampler,LightGBM,rus
+LightGBM | SMOTENC,LightGBM,smotenc
+Logistic Regression | Class-weighted,Logistic Regression,weighted
+Random Forest | Class-weighted,Random Forest,weighted
+XGBoost | Class-weighted,XGBoost,weighted
+LightGBM | Class-weighted,LightGBM,weighted
+Balanced Random Forest | Native,Balanced Random Forest,native
+EasyEnsemble | Native,EasyEnsemble,native
