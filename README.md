@@ -9,7 +9,9 @@ A methodological reliability and explainability audit of a 1,659-record CKD-labe
 - `notebooks/`: Stage 1–10 and Stage 12 notebooks; Stage 11 is a literature/provenance desk review.
 - `documentation/`: Stage 11 novelty and provenance review.
 - `figure_generation/`: Python source and the revised, programmatically generated figures (PNG + SVG).
-- `results/stage5/`: saved-output 15-classifier metrics, imbalance treatment registry and configured hyperparameter search grid.
+- `results/stage3b/`: freshly executed primary-dataset integrity audit, class distribution, identifier-order analysis and feature association tables.
+- `results/stage5/`: archived saved-output 15-classifier metrics, imbalance treatment registry and configured hyperparameter search grid.
+- `results/stage5_fresh_rerun/`: fresh Stage 5 nested-CV outputs, including 75 fold-specific best-parameter records.
 - `results/stage6/`: corrected 22-candidate archive, per-fold CSVs and metadata.
 - `results/stage10/`: Stage 6 evidence-consolidation tables and execution audit.
 - `results/package_notebook_execution_audit.csv`: saved notebook execution-count audit.
@@ -27,10 +29,10 @@ The original CSV is not included in this ZIP. Obtain it from the dataset source,
 
 ## Recommended workflow and stage interpretation
 
-1. Stage 3B audits the dataset checksum, dimensions, label distribution, missingness, duplicates, constants and PatientID ordering.
-2. Stages 1–2 are archived preparatory work; Stage 3 is an auxiliary UCI benchmark and must not be pooled with primary Kaggle results.
-3. Stage 4 is explicitly **UNEXECUTED** and is excluded from the manuscript evidence.
-4. Stage 5 evaluates 15 classifier families with nested stratified CV (5 outer × 3 inner folds). Inner search maximizes No-CKD average precision.
+1. Stages 1–2 are archived preparatory work. Stage 3 is an auxiliary UCI benchmark and must not be pooled with primary Kaggle results.
+2. Stage 3B is the completed primary-dataset integrity audit (8/8 code cells). It checks the checksum, dimensions, label distribution, missingness, duplicates, constants, feature associations and PatientID ordering. See `results/stage3b/README.md`.
+3. Stage 4 remains explicitly **UNEXECUTED** and is excluded from the manuscript evidence.
+4. Stage 5 evaluates 15 classifier families with nested stratified CV (5 outer × 3 inner folds). Inner search maximizes No-CKD average precision. The fresh run outputs are in `results/stage5_fresh_rerun/`.
 5. Stage 6 evaluates 22 model/imbalance configurations and selects a threshold from inner-fold out-of-fold predictions. The corrected notebook computes XGBoost `scale_pos_weight` within each estimator fit from that fit's training labels. The saved candidate results include 110 outer-fold rows; the outer-fit class-count ratios were checked against the saved values.
 6. Stage 7 performs fold-specific L1, RFE and Boruta selection.
 7. Stage 8 performs cross-fitted SHAP and repeated LIME analyses. SHAP contributions are on the model raw-margin scale, not probabilities or causal effects.
@@ -39,11 +41,13 @@ The original CSV is not included in this ZIP. Obtain it from the dataset source,
 10. Stage 11 is a desk review, not an executable notebook.
 11. Stage 12 compares predefined feature panels using repeated matched stratified CV and performs one PatientID-order stress test. Neither is external or temporal validation.
 
-## Stage 5 saved results
+## Stage 5 results
 
-`results/stage5/stage5_outer_cv_classifier_summary.csv` contains saved five-outer-fold mean ± SD values for accuracy, No-CKD precision/recall, macro-F1, balanced accuracy, No-CKD AP and ROC-AUC. The majority classifier is retained only as a baseline, not counted as one of the 15 classifier families. These values were extracted from the saved executed notebook outputs; they were not freshly rerun during this package revision.
+`results/stage5/` preserves the archived Stage 5 result set. Do not mix those values with the fresh result set.
 
-`results/stage5/stage5_hyperparameter_search_space.csv` records the exact candidate parameter grids configured in the Stage 5 notebook. These are search candidates, not the winning parameter values for each fold. A complete Stage 5 run writes the per-fold winners to `inner_best_parameters_by_fold.csv`; that generated winners CSV was not present in the uploaded bundle.
+`results/stage5_fresh_rerun/` contains the fresh nested-CV results used for the matching private revised manuscript: outer-fold metrics, mean ± SD summaries, pooled out-of-fold summaries, inner-selected-procedure results, treatment registry, and `inner_best_parameters_by_fold.csv` with 75 actual winning-parameter records (15 classifiers × five outer folds). The majority classifier is a separate baseline, not one of the 15 classifier families.
+
+The fresh Stage 5 notebook contains 15 code cells: 14 analysis cells have saved execution counts and outputs; the first cell is a Colab dependency-install setup cell that was not run in the local benchmark environment because the pinned packages were already installed and version-checked. Run all cells in Colab for independent reproduction.
 
 ## Corrected Stage 6 summary
 
@@ -63,8 +67,8 @@ The revised manuscript reorganises Table I as a qualitative comparison (study, d
 - Stage 6 candidate comparisons are exploratory because the candidate set was defined after inspecting Stage 5 results.
 - Stage 12 feature-panel differences are descriptive and post-selection; they are not inferential proof or validated biomarkers.
 - No independent clinical cohort, prospective validation or real multi-hospital federation is available.
-- See `results/package_notebook_execution_audit.csv` for notebook execution counters. A notebook with saved outputs is not equivalent to a fresh end-to-end rerun in this environment. Stage 3 and Stage 3B have incomplete execution counters in the uploaded package audit; Stage 4 is unexecuted.
+- See `results/package_notebook_execution_audit.csv` for notebook execution counters. Stage 3 remains partially executed (16/17 code cells); Stage 3B is now complete (8/8); the fresh Stage 5 notebook has 14/15 code cells executed because the first cell is dependency setup; Stage 4 remains unexecuted. Stages 6–9 and 12 have preserved earlier execution outputs, but were not freshly rerun in this package revision.
 
 ## Citation and release
 
-Before public release, authors should insert the repository URL, confirm author/supervisor approval, dataset terms, preferred citation and a license for their own code. No software license is imposed by this package.
+Before public release, authors should confirm supervisor/co-author approval, dataset terms, preferred citation and a license for their own code. The manuscript is intentionally excluded from this public code package. No software license is imposed by this package.

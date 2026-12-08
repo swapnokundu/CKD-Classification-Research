@@ -13,3 +13,11 @@
 - Stage 5 summary values and Stage 6 numerical result files are preserved from saved notebook outputs.
 - Stage 4 remains unexecuted; Stage 9 remains a single-dataset simulation; Stage 12 remains descriptive.
 - Original source dataset CSV is not redistributed in the package.
+
+
+## 8 December 2026 — Stage 3B completion and public-package corrections
+- Re-executed Stage 3B locally; all 8/8 code cells completed without error and the resulting audit CSV/JSON evidence was added under `results/stage3b/`.
+- Updated the execution audit to distinguish the fresh Stage 5 analysis cells from its unexecuted Colab dependency-setup cell (14 analysis cells executed out of 15 total code cells).
+- Corrected stale README text about the Stage 5 per-fold winning-parameter CSV; 75 actual fold-specific parameter records are present.
+- Removed the manuscript copy from the public GitHub-ready archive; the manuscript remains a separate private author document.
+- Stage 4 remains unexecuted and excluded from reported manuscript results; no incomplete Stage 4 model outputs were retained.

@@ -1,7 +1,7 @@
 # Stage 5 fresh execution — evidence note
 
 ## Actual run
-- Status: SUCCESS; 14/14 code cells executed, zero notebook error outputs.
+- Status: SUCCESS; 14 analysis code cells executed with zero notebook error outputs. The notebook contains 15 code cells total because its first cell is a Colab `%pip` dependency-install setup cell that was intentionally not run in the local benchmark environment; the pinned dependencies were already installed and version-checked.
 - Runtime: 9.54 minutes.
 - Environment: Python 3.13.5; NumPy 2.3.5; pandas 2.2.3; scikit-learn 1.8.0; imbalanced-learn 0.14.1; XGBoost 3.1.3; LightGBM 4.6.0; CatBoost 1.2.8.
 - Dataset: 1659 × 54.
@@ -27,4 +27,4 @@ This is consistent with a difference in runtime/library versions: the archived S
 3. Upload the original CSV when prompted. The checksum is verified before modelling.
 4. After execution, download the generated `CKD_Stage5_Primary1659_Results.zip` from the notebook output.
 
-The original CSV is not redistributed in this ZIP. No values were manually inserted into notebook outputs; the embedded output was captured from the recorded fresh execution. The fresh execution was performed in the current Python runtime, not inside Google Colab; the notebook is Colab-ready for independent reproduction.
+The original CSV is not redistributed in this ZIP. No values were manually inserted into notebook outputs; the embedded output was captured from the recorded fresh execution. The fresh execution was performed in the current Python runtime, not inside Google Colab; the notebook is Colab-ready for independent reproduction. Run the dependency-install setup cell when using a fresh Colab runtime.

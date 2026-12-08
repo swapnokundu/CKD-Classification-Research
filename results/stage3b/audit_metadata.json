@@ -1,0 +1,32 @@
+{
+  "stage": "3B_primary_kaggle_integrity_audit",
+  "primary_dataset": "Rabie El Kharoua Kaggle CKD dataset",
+  "file_name": "Chronic_Kidney_Dsease_data.csv",
+  "rows": 1659,
+  "columns": 54,
+  "sha256": "e36788fb35b09823cdacf6303df2d37be8e4e8c7d871cdfc3736b72fec6b4746",
+  "target_mapping": {
+    "0": "No-CKD (minority)",
+    "1": "CKD (majority)"
+  },
+  "target_counts": {
+    "0": 135,
+    "1": 1524
+  },
+  "missing_cells": 0,
+  "duplicate_full_rows": 0,
+  "patientid_unique": true,
+  "patientid_exact_sequence_1_to_N": true,
+  "source_rows_sorted_by_patientid": true,
+  "id_decile_chi_square_p": 6.831422418122178e-26,
+  "last_decile_vs_rest_no_ckd_odds_ratio": 7.748890298034242,
+  "last_decile_vs_rest_fisher_p": 5.346054369716928e-21,
+  "label_transitions_sorted_by_patientid": 210,
+  "provenance_status": "Kaggle uploader description supplied to the research team describes the dataset as synthetic/educational; underlying generator, source population, and Diagnosis label-generation rule remain unverified",
+  "primary_model_columns_exclude": [
+    "PatientID",
+    "DoctorInCharge",
+    "Diagnosis"
+  ],
+  "modelling_gate": "Proceed only with primary Kaggle modelling plus a pre-specified PatientID-order sensitivity analysis; do not use PatientID as a predictor."
+}
