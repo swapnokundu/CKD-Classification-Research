@@ -253,8 +253,8 @@ def main():
     for idx, spec in enumerate(candidate_specs(), start=1):
         pipe = build_pipeline(spec)
         proba_all = cross_val_predict(pipe, X, y, cv=cv, method="predict_proba", n_jobs=1)
-        class_pos = list(pipe_classes := np.array([0, 1])).index(INTERNAL_POSITIVE_LABEL)
-        p = proba_all[:, class_pos]
+        # cross_val_predict orders binary class columns as [0, 1].
+        p = proba_all[:, 1]
         ap = float(average_precision_score(y, p))
         threshold = youden_threshold(y, p)
         pred = (p >= threshold).astype(int)
