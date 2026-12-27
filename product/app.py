@@ -18,12 +18,129 @@ st.set_page_config(page_title="NephroInsight AI", page_icon="🩺", layout="wide
 
 st.markdown("""
 <style>
-.block-container{padding-top:1.7rem;max-width:1420px}
-.hero{padding:2.1rem 2.3rem;border-radius:22px;background:linear-gradient(115deg,#0b1c35,#123e58);color:#fff}
-.hero h1{font-size:2.65rem;margin:0}
-.hero p{color:#c8d9e8;font-size:1.05rem;margin:.45rem 0 0}
-[data-testid="stMetric"]{background:#f4f8fc;padding:14px;border-radius:14px;border:1px solid #e4ebf3}
-section[data-testid="stSidebar"]{border-right:1px solid #e8edf3}
+:root { color-scheme: light; }
+[data-testid="stAppViewContainer"] {
+    background: linear-gradient(180deg, #f5f8fc 0%, #edf3f8 100%);
+    color: #14283f;
+}
+[data-testid="stHeader"] {
+    background: rgba(245, 248, 252, 0.92);
+}
+.block-container {
+    padding: 2rem 2rem 3rem;
+    max-width: 1480px;
+}
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 2.4rem 2.6rem;
+    border-radius: 26px;
+    background: linear-gradient(118deg, #0a1e37 0%, #10415b 58%, #0e746f 100%);
+    color: #ffffff;
+    box-shadow: 0 16px 38px rgba(13, 43, 66, 0.18);
+}
+.hero h1 {
+    color: #ffffff !important;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    margin: 0;
+}
+.hero p {
+    color: #d5e7f4 !important;
+    font-size: 1.08rem;
+    margin: .6rem 0 .35rem;
+}
+.hero span {
+    display: inline-block;
+    color: #c0e8e3;
+    font-size: .94rem;
+    margin-top: .25rem;
+}
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0b2038 0%, #123b53 100%);
+    border-right: 1px solid rgba(255,255,255,.08);
+}
+section[data-testid="stSidebar"] > div {
+    background: transparent;
+}
+section[data-testid="stSidebar"] * {
+    color: #eaf3fb;
+}
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    border-radius: 10px;
+}
+[data-testid="stMetric"] {
+    background: #ffffff !important;
+    color: #14283f !important;
+    padding: 1.05rem 1.1rem;
+    border-radius: 18px;
+    border: 1px solid #e2eaf2;
+    box-shadow: 0 7px 22px rgba(24, 54, 82, 0.07);
+    min-height: 112px;
+}
+[data-testid="stMetric"] label,
+[data-testid="stMetric"] [data-testid="stMetricLabel"],
+[data-testid="stMetric"] [data-testid="stMetricValue"],
+[data-testid="stMetric"] [data-testid="stMetricDelta"] {
+    color: #14283f !important;
+}
+[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+main h1, main h2, main h3, main h4 {
+    color: #122b45 !important;
+    letter-spacing: -0.02em;
+}
+main p, main li, main label, main .stMarkdown {
+    color: #253c53;
+}
+[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: 1px solid rgba(17, 55, 82, .08);
+}
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border: 1px solid #e2eaf2;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(24, 54, 82, .05);
+}
+[data-testid="stTabs"] [role="tab"] {
+    border-radius: 10px 10px 0 0;
+    font-weight: 650;
+}
+[data-testid="stForm"] {
+    background: #ffffff;
+    border: 1px solid #e2eaf2;
+    border-radius: 18px;
+    padding: 1.2rem 1.25rem;
+    box-shadow: 0 7px 22px rgba(24, 54, 82, .05);
+}
+.stButton > button, .stDownloadButton > button, [data-testid="stFormSubmitButton"] > button {
+    border-radius: 12px;
+    font-weight: 650;
+    padding: .55rem 1.05rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.stButton > button:hover, .stDownloadButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(16, 65, 91, .16);
+}
+div[data-baseweb="input"] > div, div[data-baseweb="select"] > div,
+[data-testid="stNumberInput"] input {
+    background: #ffffff;
+    border-radius: 10px;
+}
+hr {
+    border-color: #dce6ef;
+}
+@media (max-width: 760px) {
+    .block-container { padding: 1rem .9rem 2rem; }
+    .hero { padding: 1.6rem 1.35rem; border-radius: 20px; }
+    .hero h1 { font-size: 2rem; }
+    [data-testid="stMetric"] { min-height: 96px; }
+}
 </style>
 """, unsafe_allow_html=True)
 
