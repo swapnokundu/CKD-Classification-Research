@@ -1,63 +1,72 @@
-# NephroInsight AI — CKD Research Product
+# NephroInsight AI
 
-An academic research-demo web application built as a separate product layer over the CKD research workflow. The manuscript/research notebooks remain unchanged.
+A Streamlit research-product layer built separately from the CKD manuscript/reproducibility workflow. Existing notebooks and research evidence remain unchanged.
 
 ## Scope and safety
 
-The underlying Kaggle dataset is described by its uploader as synthetic and educational. Its source population and Diagnosis-label generation process have not been independently verified. This is **not** a clinically validated diagnostic, screening, risk-prediction or treatment system. Do not enter identifiable patient information or use outputs for medical decisions.
+The source Kaggle listing describes the dataset as synthetic and educational. The source population and Diagnosis-label generation rule are not independently verified in this package. **This is not a clinically validated diagnostic, screening, risk-prediction or treatment system.** Do not enter identifiable patient information or use outputs for medical decisions.
 
-## Current features
+## Included
 
-- Research dashboard and dataset schema/fingerprint validation
-- Stage 5 fresh nested-CV model benchmark display
-- Stage 6 inner-selected threshold/operating-point evidence display
-- Stage 8 aggregate SHAP evidence display (when supplied)
-- Prediction sandbox that remains disabled until a compatible fitted pipeline and artifact manifest are reviewed
+- Professional Streamlit dashboard
+- Audited dataset schema and SHA-256 check
+- Stage 5 fresh nested-CV benchmark visualization
+- Stage 6 22-candidate threshold/operating-point evidence
+- Stage 8 aggregate SHAP grouped-importance visualization
+- Single-record and CSV batch inference after a model artifact is created
+- Downloadable CSV outputs
 
-## Why prediction is disabled
+## 1. Install
 
-The public research repository contains notebooks and evaluation tables, but no committed fitted estimator/preprocessing pipeline. A CV metric table is not a model and cannot generate valid predictions. The app deliberately does not train a new arbitrary model at runtime or infer results from summary metrics.
-
-## Run locally
+From the repository root:
 
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+# Ubuntu/macOS: source .venv/bin/activate
+pip install -r product/requirements.txt
 ```
 
-## Research evidence files
+## 2. Create the model artifact
 
-Copy the relevant exported CSV evidence into `research_data/`:
-- `stage5_model_outer_cv_summary.csv`
-- `stage5_model_pooled_oof_summary.csv`
-- `stage6_selected_procedure_mean_sd.csv`
-- `shap_global_grouped_importance.csv`
+The original data CSV is intentionally not included in the repository. Obtain the exact audited CSV from its source and check the dataset terms. Then run from repository root:
 
-These are evidence tables only; they are not fitted models.
+```bash
+python product/train_export_model.py --csv "/path/to/Chronic_Kidney_Dsease_data.csv"
+```
 
-## Deploy
+The script verifies the expected SHA-256 and 1,659 × 54 dimensions, excludes PatientID/DoctorInCharge, uses the exact 33 numeric and 18 categorical Stage 6 feature lists, builds the 22 Stage 6 candidate pipelines, selects one with 3-fold OOF No-CKD Average Precision (tie-break by balanced accuracy), selects a Youden-J threshold from those same OOF probabilities, and refits the selected full pipeline on all 1,659 records for demonstration.
 
-Deploy this repository using Streamlit Community Cloud. Set the app entry point to `product/app.py` and Python dependencies to `product/requirements.txt`.
+It writes:
+- `product/models/ckd_final_pipeline.joblib`
+- `product/models/artifact_metadata.json`
+- `product/models/final_artifact_candidate_selection.csv`
 
-## Model artifact release gate
+**The OOF quantities here are used only for artifact selection; they are not independent validation metrics and must not be reported as model-performance evidence.** The full-data refit is for interactive software demonstration, not a new research experiment.
 
-Before enabling prediction, produce a serialized full pipeline using the exact intended procedure, preserving:
-- exact 51-column input schema and categorical/numeric partitions
-- original label mapping (0=No-CKD, 1=CKD)
-- internal positive class mapping (1=No-CKD, 0=CKD)
-- preprocessing fitted only on training rows
-- selected algorithm, parameters and threshold
-- dataset SHA-256 and training split/provenance
-- package versions and a parity-test fixture
+## 3. Run locally
 
-Do not claim that Stage 5's highest AP model, Stage 6's inner-selected procedure and Stage 8's XGBoost explanation model are the same model. They are different analyses.
+```bash
+streamlit run product/app.py
+```
 
-## Evidence boundaries
+Research pages work without the model package. The Prediction Sandbox unlocks only after the model and metadata files exist.
 
-- Stage 5 fresh-run metrics: nested 5×3 CV; fresh runtime differs from archived run.
-- Stage 6: exploratory 22 model/imbalance configurations; decision threshold selected within inner folds.
-- Stage 8: cross-fitted SHAP/LIME analysis of Full-XGBoost and Boruta-XGBoost; raw-margin SHAP is not causal.
-- No independent clinical cohort validation is present.
+## 4. Deploy
+
+Use Streamlit Community Cloud:
+- Repository: `swapnokundu/CKD-Classification-Research`
+- Branch: `product/nephroinsight-ai`
+- Main file: `product/app.py`
+- Requirements: `product/requirements.txt`
+
+The generated model artifact is gitignored by default. Make it available through a private deployment workflow or approved secure artifact storage; do not commit a model/data file until dataset terms, privacy, artifact size and supervisor approval are reviewed.
+
+## Do not conflate research stages
+
+- Stage 5: fresh nested 5×3 CV of 15 classifier families.
+- Stage 6: exploratory 22 model/imbalance configurations and inner-fold threshold selection.
+- Stage 8: cross-fitted SHAP/LIME analysis of Full-XGBoost and Boruta-XGBoost.
+- Product model artifact: a separate full-data refit for demo inference, not one of the CV validation folds.
+
+Stage 8 SHAP contributions are on the raw-margin scale and are not causal effects. No independent clinical cohort, prospective evaluation or clinical deployment validation is available.
