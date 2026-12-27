@@ -1,0 +1,9 @@
+product/models/*.joblib
+product/models/*.pkl
+product/models/artifact_metadata.json
+product/models/final_artifact_candidate_selection.csv
+product/data/*.csv
+product/.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/
