@@ -2,6 +2,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import joblib
+# Ensure custom estimator class is importable when unpickling the pipeline.\nimport estimators  # noqa: F401
 import pandas as pd
 import numpy as np
 
