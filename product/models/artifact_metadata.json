@@ -1,0 +1,415 @@
+{
+  "product_name": "NephroInsight AI",
+  "artifact_version": "1.0.0",
+  "created_utc": "2026-12-27T08:38:37.462650+00:00",
+  "dataset_sha256": "e36788fb35b09823cdacf6303df2d37be8e4e8c7d871cdfc3736b72fec6b4746",
+  "dataset_shape": [
+    1659,
+    54
+  ],
+  "feature_columns": [
+    "Age",
+    "BMI",
+    "AlcoholConsumption",
+    "PhysicalActivity",
+    "DietQuality",
+    "SleepQuality",
+    "SystolicBP",
+    "DiastolicBP",
+    "FastingBloodSugar",
+    "HbA1c",
+    "SerumCreatinine",
+    "BUNLevels",
+    "GFR",
+    "ProteinInUrine",
+    "ACR",
+    "SerumElectrolytesSodium",
+    "SerumElectrolytesPotassium",
+    "SerumElectrolytesCalcium",
+    "SerumElectrolytesPhosphorus",
+    "HemoglobinLevels",
+    "CholesterolTotal",
+    "CholesterolLDL",
+    "CholesterolHDL",
+    "CholesterolTriglycerides",
+    "NSAIDsUse",
+    "FatigueLevels",
+    "NauseaVomiting",
+    "MuscleCramps",
+    "Itching",
+    "QualityOfLifeScore",
+    "MedicalCheckupsFrequency",
+    "MedicationAdherence",
+    "HealthLiteracy",
+    "Gender",
+    "Ethnicity",
+    "SocioeconomicStatus",
+    "EducationLevel",
+    "Smoking",
+    "FamilyHistoryKidneyDisease",
+    "FamilyHistoryHypertension",
+    "FamilyHistoryDiabetes",
+    "PreviousAcuteKidneyInjury",
+    "UrinaryTractInfections",
+    "ACEInhibitors",
+    "Diuretics",
+    "Statins",
+    "AntidiabeticMedications",
+    "Edema",
+    "HeavyMetalsExposure",
+    "OccupationalExposureChemicals",
+    "WaterQuality"
+  ],
+  "numeric_columns": [
+    "Age",
+    "BMI",
+    "AlcoholConsumption",
+    "PhysicalActivity",
+    "DietQuality",
+    "SleepQuality",
+    "SystolicBP",
+    "DiastolicBP",
+    "FastingBloodSugar",
+    "HbA1c",
+    "SerumCreatinine",
+    "BUNLevels",
+    "GFR",
+    "ProteinInUrine",
+    "ACR",
+    "SerumElectrolytesSodium",
+    "SerumElectrolytesPotassium",
+    "SerumElectrolytesCalcium",
+    "SerumElectrolytesPhosphorus",
+    "HemoglobinLevels",
+    "CholesterolTotal",
+    "CholesterolLDL",
+    "CholesterolHDL",
+    "CholesterolTriglycerides",
+    "NSAIDsUse",
+    "FatigueLevels",
+    "NauseaVomiting",
+    "MuscleCramps",
+    "Itching",
+    "QualityOfLifeScore",
+    "MedicalCheckupsFrequency",
+    "MedicationAdherence",
+    "HealthLiteracy"
+  ],
+  "categorical_columns": [
+    "Gender",
+    "Ethnicity",
+    "SocioeconomicStatus",
+    "EducationLevel",
+    "Smoking",
+    "FamilyHistoryKidneyDisease",
+    "FamilyHistoryHypertension",
+    "FamilyHistoryDiabetes",
+    "PreviousAcuteKidneyInjury",
+    "UrinaryTractInfections",
+    "ACEInhibitors",
+    "Diuretics",
+    "Statins",
+    "AntidiabeticMedications",
+    "Edema",
+    "HeavyMetalsExposure",
+    "OccupationalExposureChemicals",
+    "WaterQuality"
+  ],
+  "excluded_columns": [
+    "PatientID",
+    "DoctorInCharge"
+  ],
+  "target_column": "Diagnosis",
+  "original_target_mapping": {
+    "0": "No-CKD",
+    "1": "CKD"
+  },
+  "internal_target_mapping": {
+    "0": "CKD",
+    "1": "No-CKD"
+  },
+  "positive_class": "No-CKD",
+  "positive_class_internal_code": 1,
+  "selected_candidate": "XGBoost | No resampling",
+  "selected_family": "XGBoost",
+  "selected_imbalance_strategy": "none",
+  "oof_model_selection_average_precision_NoCKD": 0.5223173758234831,
+  "oof_model_selection_balanced_accuracy_at_selected_threshold": 0.7709536307961504,
+  "decision_threshold": 0.08355112373828888,
+  "threshold_method": "Youden J on 3-fold out-of-fold probabilities",
+  "selection_method": "Highest 3-fold OOF No-CKD Average Precision; tie-break on balanced accuracy",
+  "selection_warning": "These OOF metrics are used for final artifact selection only. They are not an unbiased performance estimate and must not be reported as validation results.",
+  "training_rows": 1659,
+  "python_version": "3.13.5",
+  "sklearn_version": "1.8.0",
+  "class_counts_internal": {
+    "CKD_0": 1524,
+    "No_CKD_1": 135
+  },
+  "numeric_defaults": {
+    "Age": 54.0,
+    "BMI": 27.652077393512773,
+    "AlcoholConsumption": 9.95150288308271,
+    "PhysicalActivity": 5.07239498216864,
+    "DietQuality": 4.989810051937615,
+    "SleepQuality": 6.933254564520968,
+    "SystolicBP": 134.0,
+    "DiastolicBP": 89.0,
+    "FastingBloodSugar": 131.47842306948235,
+    "HbA1c": 6.988001439026471,
+    "SerumCreatinine": 2.7320064353224938,
+    "BUNLevels": 28.077796314816315,
+    "GFR": 66.55520687234,
+    "ProteinInUrine": 2.5052600011773167,
+    "ACR": 150.19531204854826,
+    "SerumElectrolytesSodium": 139.86317067991538,
+    "SerumElectrolytesPotassium": 4.505415808317678,
+    "SerumElectrolytesCalcium": 9.470788919528376,
+    "SerumElectrolytesPhosphorus": 3.511712053548852,
+    "HemoglobinLevels": 13.909387925386335,
+    "CholesterolTotal": 223.2021057109323,
+    "CholesterolLDL": 126.53751982339804,
+    "CholesterolHDL": 61.84505607442009,
+    "CholesterolTriglycerides": 226.466365422812,
+    "NSAIDsUse": 5.078511075660998,
+    "FatigueLevels": 5.117247049985317,
+    "NauseaVomiting": 3.51989439799381,
+    "MuscleCramps": 3.572522251934876,
+    "Itching": 5.0870864457058405,
+    "QualityOfLifeScore": 48.97007504641751,
+    "MedicalCheckupsFrequency": 2.0406346290087782,
+    "MedicationAdherence": 4.974068858045952,
+    "HealthLiteracy": 5.182948542141603,
+    "Gender": 1,
+    "Ethnicity": 0,
+    "SocioeconomicStatus": 1,
+    "EducationLevel": 2,
+    "Smoking": 0,
+    "FamilyHistoryKidneyDisease": 0,
+    "FamilyHistoryHypertension": 0,
+    "FamilyHistoryDiabetes": 0,
+    "PreviousAcuteKidneyInjury": 0,
+    "UrinaryTractInfections": 0,
+    "ACEInhibitors": 0,
+    "Diuretics": 0,
+    "Statins": 0,
+    "AntidiabeticMedications": 0,
+    "Edema": 0,
+    "HeavyMetalsExposure": 0,
+    "OccupationalExposureChemicals": 0,
+    "WaterQuality": 0
+  },
+  "numeric_ranges": {
+    "Age": {
+      "min": 20.0,
+      "max": 90.0
+    },
+    "BMI": {
+      "min": 15.033888112448722,
+      "max": 39.99353180645231
+    },
+    "AlcoholConsumption": {
+      "min": 0.0217403960986506,
+      "max": 19.99271250850888
+    },
+    "PhysicalActivity": {
+      "min": 0.0011864491085,
+      "max": 9.998167193626776
+    },
+    "DietQuality": {
+      "min": 0.0024066974290226,
+      "max": 9.998926667050492
+    },
+    "SleepQuality": {
+      "min": 4.00105309514754,
+      "max": 9.984197089298224
+    },
+    "SystolicBP": {
+      "min": 90.0,
+      "max": 179.0
+    },
+    "DiastolicBP": {
+      "min": 60.0,
+      "max": 119.0
+    },
+    "FastingBloodSugar": {
+      "min": 70.04476783799034,
+      "max": 199.96042921611885
+    },
+    "HbA1c": {
+      "min": 4.000404985879447,
+      "max": 9.998392505774037
+    },
+    "SerumCreatinine": {
+      "min": 0.5017986166519621,
+      "max": 4.99863744346581
+    },
+    "BUNLevels": {
+      "min": 5.00024915040821,
+      "max": 49.99052173156679
+    },
+    "GFR": {
+      "min": 15.107849554132432,
+      "max": 119.9202609235662
+    },
+    "ProteinInUrine": {
+      "min": 0.0009001949198139,
+      "max": 4.99634342598158
+    },
+    "ACR": {
+      "min": 0.1784274127972218,
+      "max": 299.58001918489805
+    },
+    "SerumElectrolytesSodium": {
+      "min": 135.00648869577225,
+      "max": 144.98749511659565
+    },
+    "SerumElectrolytesPotassium": {
+      "min": 3.5034076560821124,
+      "max": 5.499781129262785
+    },
+    "SerumElectrolytesCalcium": {
+      "min": 8.50003347251587,
+      "max": 10.499944294735965
+    },
+    "SerumElectrolytesPhosphorus": {
+      "min": 2.503726770674727,
+      "max": 4.498314216388547
+    },
+    "HemoglobinLevels": {
+      "min": 10.004222749486658,
+      "max": 17.999655634950162
+    },
+    "CholesterolTotal": {
+      "min": 150.01570661972153,
+      "max": 299.95084598413274
+    },
+    "CholesterolLDL": {
+      "min": 50.07459725796847,
+      "max": 199.90991134889396
+    },
+    "CholesterolHDL": {
+      "min": 20.03099303763556,
+      "max": 99.98730403983376
+    },
+    "CholesterolTriglycerides": {
+      "min": 50.26766821287434,
+      "max": 399.9191377053263
+    },
+    "NSAIDsUse": {
+      "min": 0.000468697916065,
+      "max": 9.999396960457185
+    },
+    "FatigueLevels": {
+      "min": 0.0151942211098266,
+      "max": 9.988238112132406
+    },
+    "NauseaVomiting": {
+      "min": 0.0051709386681718,
+      "max": 6.9973322656079056
+    },
+    "MuscleCramps": {
+      "min": 0.006327066303189,
+      "max": 6.984636330091423
+    },
+    "Itching": {
+      "min": 0.0136967111948138,
+      "max": 9.998313187333345
+    },
+    "QualityOfLifeScore": {
+      "min": 0.0872557812590324,
+      "max": 99.98750991412936
+    },
+    "MedicalCheckupsFrequency": {
+      "min": 0.0010823017559191,
+      "max": 3.9994688020115
+    },
+    "MedicationAdherence": {
+      "min": 0.005392141828836,
+      "max": 9.99234480503182
+    },
+    "HealthLiteracy": {
+      "min": 0.0044361610333021,
+      "max": 9.993753548255867
+    }
+  },
+  "categorical_options": {
+    "Gender": [
+      0,
+      1
+    ],
+    "Ethnicity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "SocioeconomicStatus": [
+      0,
+      1,
+      2
+    ],
+    "EducationLevel": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Smoking": [
+      0,
+      1
+    ],
+    "FamilyHistoryKidneyDisease": [
+      0,
+      1
+    ],
+    "FamilyHistoryHypertension": [
+      0,
+      1
+    ],
+    "FamilyHistoryDiabetes": [
+      0,
+      1
+    ],
+    "PreviousAcuteKidneyInjury": [
+      0,
+      1
+    ],
+    "UrinaryTractInfections": [
+      0,
+      1
+    ],
+    "ACEInhibitors": [
+      0,
+      1
+    ],
+    "Diuretics": [
+      0,
+      1
+    ],
+    "Statins": [
+      0,
+      1
+    ],
+    "AntidiabeticMedications": [
+      0,
+      1
+    ],
+    "Edema": [
+      0,
+      1
+    ],
+    "HeavyMetalsExposure": [
+      0,
+      1
+    ],
+    "OccupationalExposureChemicals": [
+      0,
+      1
+    ],
+    "WaterQuality": [
+      0,
+      1
+    ]
+  }
+}
