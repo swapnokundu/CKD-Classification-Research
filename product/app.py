@@ -442,11 +442,29 @@ def prediction_page(model, metadata):
             row = pd.DataFrame([{c: vals[c] for c in FEATURES}])
             output = predict_frame(row, model, metadata)
             p = float(output.iloc[0]["No_CKD_model_score"])
+            threshold = float(metadata["decision_threshold"])
+            assigned_class = str(output.iloc[0]["Model_output_class"])
             x,y = st.columns(2)
-            x.metric("Model output class", output.iloc[0]["Model_output_class"])
-            y.metric("No-CKD model score", f"{p:.1%}")
-            st.caption(f"Decision threshold: {float(metadata['decision_threshold']):.4f}")
-            render_notice("This is a classifier output on an uploader-described synthetic dataset. It is not a clinical probability or diagnosis.", "info")
+            x.metric("Model-assigned class", assigned_class)
+            y.metric("No-CKD class score", f"{p:.1%}")
+            st.caption(f"No-CKD decision cutoff: {threshold:.1%}")
+            if assigned_class == "CKD":
+                reason = (
+                    f"The model assigned the CKD class because its No-CKD class score "
+                    f"({p:.1%}) was below the No-CKD cutoff ({threshold:.1%})."
+                )
+            else:
+                reason = (
+                    f"The model assigned the No-CKD class because its No-CKD class score "
+                    f"({p:.1%}) met or exceeded the cutoff ({threshold:.1%})."
+                )
+            render_notice(reason, "info")
+            render_notice(
+                "Important: the No-CKD class score is not a person's chance of having CKD. "
+                "This research demonstration uses a dataset described by its uploader as synthetic and educational, "
+                "has no independent clinical validation, and must not be used for diagnosis or medical decisions.",
+                "warning",
+            )
             st.download_button("Download output CSV", output.to_csv(index=False).encode("utf-8"), "nephroinsight_single_output.csv", "text/csv", type="primary")
 
     with tab2:
