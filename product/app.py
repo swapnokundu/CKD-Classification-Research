@@ -190,30 +190,38 @@ hr {
     min-height: 1.35rem;
     margin: .2rem 0 .4rem;
 }
-main [data-testid="stWidgetLabel"] {
-    display: block !important;
+[data-testid="stWidgetLabel"] {
+    display: flex !important;
     visibility: visible !important;
-    margin-bottom: .3rem !important;
+    margin-bottom: .35rem !important;
+    color: #18344d !important;
+    opacity: 1 !important;
 }
-main [data-testid="stWidgetLabel"] p,
-main [data-testid="stWidgetLabel"] label,
-main [data-testid="stWidgetLabel"] * {
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+[data-testid="stWidgetLabel"] span,
+[data-testid="stWidgetLabel"] div,
+[data-testid="stWidgetLabel"] * {
     color: #18344d !important;
     -webkit-text-fill-color: #18344d !important;
     opacity: 1 !important;
     font-weight: 700 !important;
     font-size: .92rem !important;
 }
-main input,
-main textarea,
-main [data-baseweb="select"] [role="combobox"],
-main [data-baseweb="select"] input {
+[data-testid="stNumberInput"] input,
+[data-baseweb="input"] input,
+[data-baseweb="select"] input,
+[data-baseweb="select"] [role="combobox"],
+input[type="number"],
+input[type="text"],
+textarea {
     color: #172f46 !important;
     -webkit-text-fill-color: #172f46 !important;
+    background-color: #ffffff !important;
     opacity: 1 !important;
 }
-main input::placeholder,
-main textarea::placeholder {
+input::placeholder,
+textarea::placeholder {
     color: #64788b !important;
     -webkit-text-fill-color: #64788b !important;
     opacity: 1 !important;
