@@ -191,7 +191,18 @@ hr {
     margin: .2rem 0 .4rem;
 }
 main [data-testid="stWidgetLabel"] {
-    display: none !important;
+    display: block !important;
+    visibility: visible !important;
+    margin-bottom: .3rem !important;
+}
+main [data-testid="stWidgetLabel"] p,
+main [data-testid="stWidgetLabel"] label,
+main [data-testid="stWidgetLabel"] * {
+    color: #18344d !important;
+    -webkit-text-fill-color: #18344d !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    font-size: .92rem !important;
 }
 main input,
 main textarea,
@@ -419,11 +430,10 @@ def prediction_page(model, metadata):
                 default = float(metadata["numeric_defaults"][col])
                 bounds = metadata["numeric_ranges"][col]
                 with cols[idx % 3]:
-                    st.markdown(f'<div class="field-label">{escape(col)}</div>', unsafe_allow_html=True)
                     vals[col] = st.number_input(
                         col, value=default, min_value=float(bounds["min"]),
                         max_value=float(bounds["max"]), format="%.5f",
-                        key=f"num_{col}", label_visibility="collapsed"
+                        key=f"num_{col}", label_visibility="visible"
                     )
             st.subheader("Categorical predictors")
             cols = st.columns(3)
@@ -431,11 +441,10 @@ def prediction_page(model, metadata):
                 options = metadata["categorical_options"][col]
                 default = metadata["numeric_defaults"][col]
                 with cols[idx % 3]:
-                    st.markdown(f'<div class="field-label">{escape(col)}</div>', unsafe_allow_html=True)
                     vals[col] = st.selectbox(
                         col, options=options,
                         index=options.index(default) if default in options else 0,
-                        key=f"cat_{col}", label_visibility="collapsed"
+                        key=f"cat_{col}", label_visibility="visible"
                     )
             submit = st.form_submit_button("Run research-demo model", type="primary")
         if submit:
