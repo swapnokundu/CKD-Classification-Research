@@ -209,15 +209,21 @@ hr {
     font-size: .92rem !important;
 }
 [data-testid="stNumberInput"] input,
+[data-testid="stNumberInput"] input[type="number"],
 [data-baseweb="input"] input,
 [data-baseweb="select"] input,
 [data-baseweb="select"] [role="combobox"],
 input[type="number"],
 input[type="text"],
 textarea {
-    color: #172f46 !important;
-    -webkit-text-fill-color: #172f46 !important;
+    color: #102a43 !important;
+    -webkit-text-fill-color: #102a43 !important;
     background-color: #ffffff !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+[data-testid="stNumberInput"] button {
+    color: #ffffff !important;
     opacity: 1 !important;
 }
 input::placeholder,
@@ -438,10 +444,18 @@ def prediction_page(model, metadata):
                 default = float(metadata["numeric_defaults"][col])
                 bounds = metadata["numeric_ranges"][col]
                 with cols[idx % 3]:
+                    st.markdown(
+                        f'<div style="display:block!important;visibility:visible!important;'
+                        f'color:#102a43!important;-webkit-text-fill-color:#102a43!important;'
+                        f'font-size:15px;font-weight:800;line-height:1.4;'
+                        f'background:#e8f1f8;padding:7px 10px;border-radius:8px;'
+                        f'margin:2px 0 7px 0;">{escape(col)}</div>',
+                        unsafe_allow_html=True,
+                    )
                     vals[col] = st.number_input(
                         col, value=default, min_value=float(bounds["min"]),
                         max_value=float(bounds["max"]), format="%.5f",
-                        key=f"num_{col}", label_visibility="visible"
+                        key=f"num_{col}", label_visibility="collapsed"
                     )
             st.subheader("Categorical predictors")
             cols = st.columns(3)
@@ -449,10 +463,18 @@ def prediction_page(model, metadata):
                 options = metadata["categorical_options"][col]
                 default = metadata["numeric_defaults"][col]
                 with cols[idx % 3]:
+                    st.markdown(
+                        f'<div style="display:block!important;visibility:visible!important;'
+                        f'color:#102a43!important;-webkit-text-fill-color:#102a43!important;'
+                        f'font-size:15px;font-weight:800;line-height:1.4;'
+                        f'background:#e8f1f8;padding:7px 10px;border-radius:8px;'
+                        f'margin:2px 0 7px 0;">{escape(col)}</div>',
+                        unsafe_allow_html=True,
+                    )
                     vals[col] = st.selectbox(
                         col, options=options,
                         index=options.index(default) if default in options else 0,
-                        key=f"cat_{col}", label_visibility="visible"
+                        key=f"cat_{col}", label_visibility="collapsed"
                     )
             submit = st.form_submit_button("Run research-demo model", type="primary")
         if submit:
