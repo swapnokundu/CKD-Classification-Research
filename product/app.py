@@ -484,9 +484,13 @@ def prediction_page(model, metadata):
             threshold = float(metadata["decision_threshold"])
             assigned_class = str(output.iloc[0]["Model_output_class"])
             x,y = st.columns(2)
-            x.metric("Model-assigned class", assigned_class)
-            y.metric("No-CKD class score", f"{p:.1%}")
-            st.caption(f"No-CKD decision cutoff: {threshold:.1%}")
+            x.metric("Model-selected class", assigned_class)
+            y.metric("Clinical CKD risk", "Not available")
+            st.caption(
+                f"Technical model output only — No-CKD class score: {p:.1%} "
+                f"· No-CKD decision cutoff: {threshold:.1%}. "
+                "The score is not a person's chance of having or avoiding CKD."
+            )
             if assigned_class == "CKD":
                 reason = (
                     f"The model assigned the CKD class because its No-CKD class score "
