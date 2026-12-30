@@ -55,8 +55,10 @@ def predict_frame(frame: pd.DataFrame, model, metadata: dict) -> pd.DataFrame:
         )
         for label, score in zip(prediction, p_no_ckd)
     ]
+    result["Clinical_CKD_probability"] = "Not available - not clinically validated"
     result["Interpretation"] = (
-        "Research-demo classifier output only. The model score is not a clinical "
-        "probability or diagnosis; do not use for medical decisions."
+        "Research-demo classifier output only. No-CKD model score is not a person's "
+        "chance of having CKD. Clinical probability is not available; do not use for "
+        "diagnosis or medical decisions."
     )
     return result
