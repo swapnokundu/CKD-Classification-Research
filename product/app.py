@@ -100,6 +100,15 @@ main p, main li, main label, main .stMarkdown {
     border-radius: 14px;
     border: 1px solid rgba(17, 55, 82, .08);
 }
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {
+    color: #24384d !important;
+    opacity: 1 !important;
+}
+[data-testid="stAlert"] svg {
+    opacity: 1 !important;
+}
 [data-testid="stDataFrame"], [data-testid="stTable"] {
     border: 1px solid #e2eaf2;
     border-radius: 14px;
