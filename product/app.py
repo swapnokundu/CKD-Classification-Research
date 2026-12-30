@@ -364,7 +364,7 @@ def benchmark_page():
     rf = outer.loc[outer["model"] == "Random Forest"]
     if not rf.empty:
         recall = float(rf.iloc[0]["NoCKD_recall_mean"])
-        st.info(f"Random Forest's mean No-CKD recall at the reported fixed operating point is {recall:.3f}; high average precision must not be mistaken for high recall.")
+        render_notice(f"Random Forest's mean No-CKD recall at the reported fixed operating point is {recall:.3f}; high average precision must not be mistaken for high recall.", "info")
 
 def threshold_page():
     st.header("Stage 6 — Threshold and Operating-Point Analysis")
@@ -466,7 +466,7 @@ def prediction_page(model, metadata):
                         "nephroinsight_batch_predictions.csv", "text/csv"
                     )
             except Exception as exc:
-                st.error(str(exc))
+                render_notice(str(exc), "error")
 
 def main():
     try:
