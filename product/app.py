@@ -96,18 +96,55 @@ main h1, main h2, main h3, main h4 {
 main p, main li, main label, main .stMarkdown {
     color: #253c53;
 }
-[data-testid="stAlert"] {
-    border-radius: 14px;
-    border: 1px solid rgba(17, 55, 82, .08);
+div[data-testid="stAlert"] {
+    background: #eaf2f9 !important;
+    border: 1px solid #c7d9e8 !important;
+    border-left: 5px solid #2c718f !important;
+    border-radius: 14px !important;
 }
-[data-testid="stAlert"] *,
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
-[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {
-    color: #24384d !important;
+div[data-testid="stAlert"] *,
+div[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+div[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p,
+div[data-testid="stAlert"] p {
+    color: #18344d !important;
     opacity: 1 !important;
 }
-[data-testid="stAlert"] svg {
+div[data-testid="stAlert"] svg {
     opacity: 1 !important;
+    color: #2c718f !important;
+}
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] *,
+[data-testid="stWidgetLabel"] p,
+.stNumberInput label, .stSelectbox label,
+.stTextInput label, .stMultiSelect label,
+.stSlider label, .stDateInput label {
+    color: #203b54 !important;
+    opacity: 1 !important;
+}
+[data-baseweb="input"] input,
+[data-baseweb="select"] *,
+[data-testid="stNumberInput"] input {
+    color: #172f46 !important;
+    -webkit-text-fill-color: #172f46 !important;
+}
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stFormSubmitButton"] > button {
+    background: #105c68 !important;
+    border: 1px solid #105c68 !important;
+    color: #ffffff !important;
+}
+.stButton > button *,
+.stDownloadButton > button *,
+[data-testid="stFormSubmitButton"] > button * {
+    color: #ffffff !important;
+}
+.stButton > button:hover,
+.stDownloadButton > button:hover,
+[data-testid="stFormSubmitButton"] > button:hover {
+    background: #0b4854 !important;
+    border-color: #0b4854 !important;
 }
 [data-testid="stDataFrame"], [data-testid="stTable"] {
     border: 1px solid #e2eaf2;
