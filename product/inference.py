@@ -45,5 +45,18 @@ def predict_frame(frame: pd.DataFrame, model, metadata: dict) -> pd.DataFrame:
         "No_CKD_model_score": p_no_ckd,
         "Decision_threshold": threshold,
     }, index=frame.index)
-    result["Interpretation"] = "Research-demo model output only; not a diagnosis."
+    result["Decision_explanation"] = [
+        (
+            f"CKD class assigned because No-CKD class score ({score:.1%}) "
+            f"is below the cutoff ({threshold:.1%})."
+            if label == "CKD" else
+            f"No-CKD class assigned because No-CKD class score ({score:.1%}) "
+            f"meets or exceeds the cutoff ({threshold:.1%})."
+        )
+        for label, score in zip(prediction, p_no_ckd)
+    ]
+    result["Interpretation"] = (
+        "Research-demo classifier output only. The model score is not a clinical "
+        "probability or diagnosis; do not use for medical decisions."
+    )
     return result
