@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+from html import escape
 from pathlib import Path
 
 import pandas as pd
@@ -181,6 +182,84 @@ div[data-baseweb="input"] > div, div[data-baseweb="select"] > div,
 hr {
     border-color: #dce6ef;
 }
+.field-label {
+    color: #18344d !important;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.35;
+    min-height: 1.35rem;
+    margin: .2rem 0 .4rem;
+}
+main [data-testid="stWidgetLabel"] {
+    display: none !important;
+}
+main input,
+main textarea,
+main [data-baseweb="select"] [role="combobox"],
+main [data-baseweb="select"] input {
+    color: #172f46 !important;
+    -webkit-text-fill-color: #172f46 !important;
+    opacity: 1 !important;
+}
+main input::placeholder,
+main textarea::placeholder {
+    color: #64788b !important;
+    -webkit-text-fill-color: #64788b !important;
+    opacity: 1 !important;
+}
+main [data-testid="stNumberInput"] button {
+    color: #ffffff !important;
+}
+.nia-notice {
+    display: block;
+    padding: 1rem 1.15rem;
+    margin: .65rem 0 1rem;
+    border: 1px solid;
+    border-left-width: 5px;
+    border-radius: 14px;
+    color: #18344d !important;
+    font-size: .96rem;
+    line-height: 1.6;
+    font-weight: 550;
+}
+.nia-notice * {
+    color: #18344d !important;
+    opacity: 1 !important;
+}
+.nia-notice.warning {
+    background: #fff7df;
+    border-color: #e8c96f;
+    border-left-color: #b7791f;
+}
+.nia-notice.success {
+    background: #e8f6ed;
+    border-color: #abd9bb;
+    border-left-color: #23834b;
+}
+.nia-notice.info {
+    background: #eaf3fb;
+    border-color: #bfd6e8;
+    border-left-color: #2c718f;
+}
+.nia-notice.error {
+    background: #fff0f0;
+    border-color: #edc1c1;
+    border-left-color: #bd3434;
+}
+button[kind="primary"],
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stDownloadButton"] button {
+    background: #105c68 !important;
+    border-color: #105c68 !important;
+    color: #ffffff !important;
+}
+button[kind="primary"] *,
+[data-testid="stFormSubmitButton"] button *,
+[data-testid="stDownloadButton"] button * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
 @media (max-width: 760px) {
     .block-container { padding: 1rem .9rem 2rem; }
     .hero { padding: 1.6rem 1.35rem; border-radius: 20px; }
@@ -198,11 +277,20 @@ def load_csv(name: str) -> pd.DataFrame:
     path = RESULTS / name
     return pd.read_csv(path) if path.exists() else pd.DataFrame()
 
+def render_notice(message: str, kind: str = "info") -> None:
+    safe_message = escape(str(message))
+    safe_kind = kind if kind in {"warning", "success", "info", "error"} else "info"
+    st.markdown(
+        f'<div class="nia-notice {safe_kind}" role="status">{safe_message}</div>',
+        unsafe_allow_html=True,
+    )
+
 def render_disclaimer():
-    st.warning(
+    render_notice(
         "Academic research demonstration only. The source dataset is described by its uploader as synthetic and educational; "
         "its label-generation process is not independently verified. This platform is not a clinically validated diagnostic, "
-        "screening, risk-prediction or treatment tool. Do not enter identifiable patient data or use outputs for medical decisions."
+        "screening, risk-prediction or treatment tool. Do not enter identifiable patient data or use outputs for medical decisions.",
+        "warning",
     )
 
 def overview(model_meta):
@@ -221,14 +309,14 @@ def overview(model_meta):
     render_disclaimer()
     st.subheader("Platform status")
     if model_meta:
-        st.success("Final research-demo model artifact loaded.")
+        render_notice("Final research-demo model artifact loaded.", "success")
         a,b,c = st.columns(3)
         a.metric("Selected candidate", model_meta.get("selected_family", "Unknown"))
         b.metric("Decision threshold", f"{float(model_meta.get('decision_threshold', 0.5)):.4f}")
         c.metric("Training rows", str(model_meta.get("training_rows", "—")))
         st.caption("Artifact model-selection quantities are not independent validation performance.")
     else:
-        st.info("Research evidence pages are ready. Prediction becomes available after the verified training/export step creates a model package.")
+        render_notice("Research evidence pages are ready. Prediction becomes available after the verified training/export step creates a model package.", "info")
     st.subheader("Research evidence")
     outer = load_csv("stage5_model_outer_cv_summary.csv")
     if not outer.empty:
@@ -259,16 +347,16 @@ def dataset_page():
         st.write("Observed SHA-256:")
         st.code(digest)
         if digest == EXPECTED_SHA256 and df.shape == (EXPECTED_ROWS, EXPECTED_COLUMNS):
-            st.success("Exact checksum and dimensions match the audited primary dataset.")
+            render_notice("Exact checksum and dimensions match the audited primary dataset.", "success")
         else:
-            st.error("This file does not match the audited source and will not be used for prediction.")
+            render_notice("This file does not match the audited source and will not be used for prediction.", "error")
 
 def benchmark_page():
     st.header("Stage 5 — Fresh Nested-CV Benchmark")
     st.caption("Fifteen classifier families; five outer folds and three inner folds. Results are research evaluation evidence, not the final app artifact.")
     outer = load_csv("stage5_model_outer_cv_summary.csv")
     if outer.empty:
-        st.info("Stage 5 results are not available.")
+        render_notice("Stage 5 results are not available.", "info")
         return
     st.dataframe(outer, use_container_width=True, hide_index=True)
     if "average_precision_NoCKD_mean" in outer.columns:
@@ -285,7 +373,7 @@ def threshold_page():
     if not df.empty:
         st.dataframe(df, use_container_width=True, hide_index=True)
     else:
-        st.info("Stage 6 mean/SD results are not available.")
+        render_notice("Stage 6 mean/SD results are not available.", "info")
     st.markdown("### Fixed 0.50 vs inner-tuned threshold")
     decision = load_csv("stage6_selected_procedure_pooled_decision_metrics.csv")
     if not decision.empty:
@@ -297,7 +385,7 @@ def explainability_page():
     st.write("Saved cross-fitted SHAP global grouped importance for Full-XGBoost and Boruta-XGBoost.")
     shap = load_csv("shap_global_grouped_importance.csv")
     if shap.empty:
-        st.info("SHAP evidence CSV is not available.")
+        render_notice("SHAP evidence CSV is not available.", "info")
         return
     model_name = st.selectbox("Explanation analysis", sorted(shap["model"].unique()))
     view = shap[shap["model"] == model_name].sort_values("mean_abs_grouped_shap", ascending=False)
@@ -308,7 +396,7 @@ def explainability_page():
 def prediction_page(model, metadata):
     st.header("Prediction Sandbox")
     if model is None or metadata is None:
-        st.error("Prediction is locked: no trained model package was found.")
+        render_notice("Prediction is locked: no trained model package was found.", "error")
         st.markdown("""
         From the repository root, run the training/export script with the exact audited CSV:
 
@@ -331,10 +419,11 @@ def prediction_page(model, metadata):
                 default = float(metadata["numeric_defaults"][col])
                 bounds = metadata["numeric_ranges"][col]
                 with cols[idx % 3]:
+                    st.markdown(f'<div class="field-label">{escape(col)}</div>', unsafe_allow_html=True)
                     vals[col] = st.number_input(
                         col, value=default, min_value=float(bounds["min"]),
                         max_value=float(bounds["max"]), format="%.5f",
-                        key=f"num_{col}"
+                        key=f"num_{col}", label_visibility="collapsed"
                     )
             st.subheader("Categorical predictors")
             cols = st.columns(3)
@@ -342,12 +431,13 @@ def prediction_page(model, metadata):
                 options = metadata["categorical_options"][col]
                 default = metadata["numeric_defaults"][col]
                 with cols[idx % 3]:
+                    st.markdown(f'<div class="field-label">{escape(col)}</div>', unsafe_allow_html=True)
                     vals[col] = st.selectbox(
                         col, options=options,
                         index=options.index(default) if default in options else 0,
-                        key=f"cat_{col}"
+                        key=f"cat_{col}", label_visibility="collapsed"
                     )
-            submit = st.form_submit_button("Run research-demo model")
+            submit = st.form_submit_button("Run research-demo model", type="primary")
         if submit:
             row = pd.DataFrame([{c: vals[c] for c in FEATURES}])
             output = predict_frame(row, model, metadata)
@@ -356,8 +446,8 @@ def prediction_page(model, metadata):
             x.metric("Model output class", output.iloc[0]["Model_output_class"])
             y.metric("No-CKD model score", f"{p:.1%}")
             st.caption(f"Decision threshold: {float(metadata['decision_threshold']):.4f}")
-            st.info("This is a classifier output on an uploader-described synthetic dataset. It is not a clinical probability or diagnosis.")
-            st.download_button("Download output CSV", output.to_csv(index=False).encode("utf-8"), "nephroinsight_single_output.csv", "text/csv")
+            render_notice("This is a classifier output on an uploader-described synthetic dataset. It is not a clinical probability or diagnosis.", "info")
+            st.download_button("Download output CSV", output.to_csv(index=False).encode("utf-8"), "nephroinsight_single_output.csv", "text/csv", type="primary")
 
     with tab2:
         st.write("Upload a CSV containing all 51 predictor columns. Optional PatientID, DoctorInCharge and Diagnosis columns are ignored.")
@@ -367,7 +457,7 @@ def prediction_page(model, metadata):
             try:
                 features = prepare_feature_frame(df, metadata)
                 st.write(f"Ready to process {len(features):,} records.")
-                if st.button("Run batch prediction"):
+                if st.button("Run batch prediction", type="primary"):
                     result = predict_frame(df, model, metadata)
                     combined = pd.concat([df.reset_index(drop=True), result.reset_index(drop=True)], axis=1)
                     st.dataframe(combined.head(100), use_container_width=True)
@@ -383,7 +473,7 @@ def main():
         model, metadata = get_model_package()
     except Exception as exc:
         model, metadata = None, None
-        st.error(f"Model package could not be loaded: {exc}")
+        render_notice(f"Model package could not be loaded: {exc}", "error")
     with st.sidebar:
         st.title("🩺 NephroInsight AI")
         st.caption("CKD Research Platform")
