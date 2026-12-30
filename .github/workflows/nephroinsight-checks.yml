@@ -1,0 +1,33 @@
+name: NephroInsight product checks
+
+on:
+  push:
+    paths:
+      - "product/**"
+      - ".github/workflows/nephroinsight-checks.yml"
+  pull_request:
+    paths:
+      - "product/**"
+      - ".github/workflows/nephroinsight-checks.yml"
+
+jobs:
+  syntax-and-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile application modules
+        run: python -m compileall -q product
+      - name: Validate canonical schema contract
+        working-directory: product
+        run: |
+          python - <<'PY'
+          from schema import FEATURES, NUMERIC_COLS, CATEGORICAL_COLS
+          assert len(FEATURES) == 51
+          assert len(NUMERIC_COLS) == 33
+          assert len(CATEGORICAL_COLS) == 18
+          assert len(set(FEATURES)) == 51
+          print("Feature schema contract: PASS")
+          PY

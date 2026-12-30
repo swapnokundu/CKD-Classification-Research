@@ -17,6 +17,17 @@ A methodological reliability and explainability audit of a 1,659-record CKD-labe
 - `results/package_notebook_execution_audit.csv`: saved notebook execution-count audit.
 - `MANUSCRIPT_ALIGNMENT_CHECKLIST.md`: supervisor comment → manuscript section / code evidence mapping and remaining author actions.
 
+## Research product — NephroInsight AI
+
+A separate Streamlit research-demonstration interface is maintained on the product/nephroinsight-ai branch. It combines selected dataset-audit results, Stage 5/6/8 evidence visualizations and a research-demo inference interface.
+
+- **Live demonstration:** https://nephroinsight-ai.streamlit.app
+- **Product source:** [product/](https://github.com/swapnokundu/CKD-Classification-Research/tree/product/nephroinsight-ai/product)
+- **MSc portfolio notes:** [product/PORTFOLIO_MSC.md](product/PORTFOLIO_MSC.md)
+- **Demo script:** [product/DEMO_SCRIPT.md](product/DEMO_SCRIPT.md)
+
+The application is an academic software demonstration, not a clinically validated diagnostic or risk-prediction tool. The dataset is described by its uploader as synthetic and educational; independent clinical validation is not available. The product branch is separate from main pending review of its open pull request.
+
 ## Dataset
 
 Source: https://www.kaggle.com/datasets/rabieelkharoua/chronic-kidney-disease-dataset-analysis
